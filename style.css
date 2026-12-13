@@ -972,33 +972,6 @@ footer{
   transform: scale(1.2);
 }
 
-.closing-buttons {
-  flex: 0 0 auto;
-  width: 105px;
-  margin: 0 -5px;
-  gap: 12px;
-  position: relative;
-  z-index: 2;
-}
-
-.closing-buttons button {
-  max-width: 100%;
-  padding: 12px 8px;
-  white-space: nowrap;
-}
-.closing-icons {
-  width: 100%;
-  justify-content: center;
-  position: relative;
-  left: 0;
-  transform: translateX(-15px);
-}
-.closing-icons .portrait-icon {
-  position: relative;
-  left: -12px;
-  top: -20px;
-}
-/* 캐릭터와 버튼 위치 분리 */
 .closing-actions {
   display: flex;
   flex-direction: column;
@@ -1010,16 +983,30 @@ footer{
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 180px;
   width: 100%;
-  transform: translateX(-15px);
+  transform: none;
+}
+
+.closing-icons .portrait-icon {
+  position: relative;
+  left: 0;
+  top: 0;
 }
 
 .closing-buttons {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: auto;
+  gap: 12px;
+  width: 100%;
   margin: 28px auto 0;
   position: static;
-  transform: none;
+}
+
+.closing-buttons button {
+  width: 150px;
+  max-width: 100%;
+  padding: 12px 8px;
+  white-space: nowrap;
 }
