@@ -588,3 +588,117 @@
   }
   loadGuestbook();
 })();
+
+  // =====================================
+  // 좋아요 기능
+  // =====================================
+
+  const likeButton = document.getElementById("like-button");
+  const likeCount = document.getElementById("like-count");
+  const likeHeart = document.getElementById("like-heart");
+
+  if (likeButton && likeCount && likeHeart) {
+    const deviceKey = "wedding_like_device_id";
+    let deviceId = localStorage.getItem(deviceKey);
+
+    if (!deviceId) {
+      deviceId = crypto.randomUUID();
+      localStorage.setItem(deviceKey, deviceId);
+    }
+
+    async function loadLikes() {
+      if (!db) return;
+
+      const { count, error } = await db
+        .from("wedding_likes")
+        .select("*", { count: "exact", head: true });
+
+      if (error) {
+        console.error("좋아요 조회 오류:", error);
+        return;
+      }
+
+      likeCount.textContent = String(count ?? 0);
+
+      const { data } = await db
+        .from("wedding_likes")
+        .select("device_id")
+        .eq("device_id", deviceId)
+        .maybeSingle();
+
+      const alreadyLiked = Boolean(data);
+
+      likeButton.setAttribute("aria-pressed", String(alreadyLiked));
+      likeHeart.textContent = alreadyLiked ? "♥" : "♡";
+    }
+
+    likeButton.addEventListener("click", async () => {
+      if (!db) {
+        alert("데이터베이스 설정을 확인해 주세요.");
+        return;
+      }
+
+      likeButton.disabled = true;
+
+      const { error } = await db
+        .from("wedding_likes")
+        .insert({ device_id: deviceId });
+
+      if (error && error.code !== "23505") {
+        console.error("좋아요 등록 오류:", error);
+        alert("좋아요를 등록하지 못했습니다.");
+      }
+
+      await loadLikes();
+      likeButton.disabled = false;
+    });
+
+    loadLikes();
+  }
+
+  // =====================================
+  // 캘린더 저장 기능
+  // =====================================
+
+  const calendarButton = document.getElementById("calendar-save");
+
+  if (calendarButton) {
+    calendarButton.addEventListener("click", () => {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Wedding Invitation//KO",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        "UID:wedding-20270307@jaedong-eunsil.github.io",
+        "DTSTAMP:20261213T000000Z",
+        "DTSTART;TZID=Asia/Seoul:20270307T130000",
+        "DTEND;TZID=Asia/Seoul:20270307T150000",
+        "SUMMARY:이재동 · 황은실 전통혼례",
+        "LOCATION:경주 황룡원\\, 경상북도 경주시 엑스포로 40",
+        "DESCRIPTION:이재동과 황은실의 전통혼례에 초대합니다.",
+        "BEGIN:VALARM",
+        "TRIGGER:-P1D",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:내일은 이재동 · 황은실의 결혼식입니다.",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\\r\\n");
+
+      const blob = new Blob([ics], {
+        type: "text/calendar;charset=utf-8"
+      });
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "이재동-황은실-결혼식.ics";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      URL.revokeObjectURL(url);
+    });
+  }
