@@ -906,102 +906,49 @@ footer{
   gap: 0px;
 }
 
+/* 캐릭터 좌우, 버튼 중앙 배치 */
+.closing-actions {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 180px;
+}
+
 .closing-icons .portrait-icon {
-  width: 200px !important;
-  height: 200px !important;
-  min-width: 200px;
-  flex: 0 0 200px;
-  margin: 0;
+  position: absolute;
+  top: 50%;
+  width: clamp(60px, 12vw, 90px);
+  height: clamp(60px, 12vw, 90px);
+  transform: translateY(-50%);
   overflow: visible;
 }
 
+.closing-icons .groom-icon {
+  left: 0;
+}
+
+.closing-icons .bride-icon {
+  right: 0;
+}
+
 .closing-icons .portrait-icon img {
-  display: block;
   width: 120% !important;
   height: 120% !important;
   max-width: none;
   object-fit: contain;
-  transform: scale(1.2);
-}
-.closing-icons {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0;
 }
 
 .closing-buttons {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin: 0 -15px;
   position: relative;
   z-index: 2;
-}
-/* 하단 캐릭터와 버튼 모바일 잘림 수정 */
-.closing-actions {
-  width: 100%;
-  max-width: 100%;
-  overflow: visible;
-}
-
-.closing-icons {
-  width: 100%;
-  max-width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0;
-}
-
-.closing-icons .portrait-icon {
-  width: clamp(110px, 24vw, 200px) !important;
-  height: clamp(110px, 24vw, 200px) !important;
-  min-width: 0 !important;
-  flex: 1 1 0;
-  overflow: visible;
-}
-
-.closing-icons .portrait-icon img {
-  width: 120% !important;
-  height: 120% !important;
-  max-width: none;
-  object-fit: contain;
-  transform: scale(1.2);
-}
-
-.closing-actions {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
-}
-
-.closing-icons {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 180px;
-  width: 100%;
-  transform: none;
-}
-
-.closing-icons .portrait-icon {
-  position: relative;
-  left: 0;
-  top: 0;
-}
-
-.closing-buttons {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  width: 150px;
+  margin: 0;
   gap: 12px;
-  width: 100%;
-  margin: 28px auto 0;
-  position: static;
 }
 
 .closing-buttons button {
