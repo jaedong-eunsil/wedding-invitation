@@ -658,10 +658,33 @@
   // 캘린더 저장 기능
   // =====================================
 
+    // =====================================
+  // 캘린더 저장 기능
+  // =====================================
+
   const calendarButton = document.getElementById("calendar-save");
 
   if (calendarButton) {
     calendarButton.addEventListener("click", () => {
+
+      // 갤럭시: 구글 캘린더 일정 등록 화면 열기
+      if (/Android/i.test(navigator.userAgent)) {
+        const params = new URLSearchParams({
+          action: "TEMPLATE",
+          text: "이재동 · 황은실 전통혼례",
+          dates: "20270307T040000Z/20270307T060000Z",
+          details: "이재동과 황은실의 전통혼례에 초대합니다.",
+          location: "경주 황룡원, 경상북도 경주시 엑스포로 40",
+          ctz: "Asia/Seoul"
+        });
+
+        window.location.href =
+          "https://calendar.google.com/calendar/render?" + params.toString();
+
+        return;
+      }
+
+      // 아이폰: 기존 캘린더 연동 방식 유지
       const ics = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
@@ -671,7 +694,7 @@
         "UID:wedding-20270307@jaedong-eunsil.github.io",
         "DTSTAMP:20261213T000000Z",
         "DTSTART;TZID=Asia/Seoul:20270307T130000",
-        
+        "DTEND;TZID=Asia/Seoul:20270307T150000",
         "SUMMARY:이재동 · 황은실 전통혼례",
         "LOCATION:경주 황룡원\\, 경상북도 경주시 엑스포로 40",
         "DESCRIPTION:이재동과 황은실의 전통혼례에 초대합니다.",
@@ -697,9 +720,6 @@
       link.click();
       link.remove();
 
-setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
   }
-  
-  loadGuestbook();
-})();
