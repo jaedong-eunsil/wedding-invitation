@@ -586,5 +586,73 @@
       updateMusicButton(false);
     });
   }
+  
+  // =====================================
+  // 좋아요 기능
+  // =====================================
+
+  const likeButton = document.getElementById("like-button");
+  const likeHeart = document.getElementById("like-heart");
+  const likeCount = document.getElementById("like-count");
+
+  if (likeButton && likeHeart && likeCount && db) {
+
+    // 방문자별 고유 ID 생성 및 유지
+    let deviceId = localStorage.getItem("wedding_device_id");
+
+    if (!deviceId) {
+      deviceId = crypto.randomUUID();
+      localStorage.setItem("wedding_device_id", deviceId);
+    }
+
+    // 좋아요 상태와 전체 개수 불러오기
+    async function loadLikeStatus() {
+      const [countResult, likedResult] = await Promise.all([
+        db.rpc("get_wedding_like_count"),
+        db.rpc("has_wedding_like", {
+          p_device_id: deviceId
+        })
+      ]);
+
+      if (countResult.error || likedResult.error) {
+        console.error(countResult.error || likedResult.error);
+        return;
+      }
+
+      likeCount.textContent = countResult.data ?? 0;
+
+      const alreadyLiked = likedResult.data === true;
+
+      likeButton.disabled = alreadyLiked;
+      likeButton.setAttribute("aria-pressed", String(alreadyLiked));
+      likeHeart.textContent = alreadyLiked ? "♥" : "♡";
+    }
+
+    // 좋아요 클릭
+    likeButton.addEventListener("click", async () => {
+      if (likeButton.disabled) return;
+
+      likeButton.disabled = true;
+
+      const { data, error } = await db.rpc("add_wedding_like", {
+        p_device_id: deviceId
+      });
+
+      if (error) {
+        console.error(error);
+        alert("좋아요 등록에 실패했습니다.");
+        likeButton.disabled = false;
+        return;
+      }
+
+      likeCount.textContent = data ?? 0;
+      likeHeart.textContent = "♥";
+      likeButton.setAttribute("aria-pressed", "true");
+    });
+
+    // 페이지 접속 시 상태 확인
+    loadLikeStatus();
+  }
+
   loadGuestbook();
 })();
