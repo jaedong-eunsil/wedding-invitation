@@ -907,10 +907,10 @@ footer{
 }
 
 .closing-icons .portrait-icon {
-  width: 140px !important;
-  height: 140px !important;
-  min-width: 140px;
-  flex: 0 0 140px;
+  width: 200px !important;
+  height: 200px !important;
+  min-width: 200px;
+  flex: 0 0 200px;
   margin: 0;
   overflow: visible;
 }
