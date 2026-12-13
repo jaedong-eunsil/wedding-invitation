@@ -992,8 +992,8 @@ footer{
   position: relative;
   left: 0;
 }
-
 .closing-icons .portrait-icon {
   position: relative;
   left: -12px;
+  top: -20px;
 }
