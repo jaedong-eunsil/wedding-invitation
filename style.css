@@ -940,3 +940,49 @@ footer{
   position: relative;
   z-index: 2;
 }
+/* 하단 캐릭터와 버튼 모바일 잘림 수정 */
+.closing-actions {
+  width: 100%;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.closing-icons {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+}
+
+.closing-icons .portrait-icon {
+  width: clamp(110px, 24vw, 200px) !important;
+  height: clamp(110px, 24vw, 200px) !important;
+  min-width: 0 !important;
+  flex: 1 1 0;
+  overflow: visible;
+}
+
+.closing-icons .portrait-icon img {
+  width: 120% !important;
+  height: 120% !important;
+  max-width: none;
+  object-fit: contain;
+  transform: scale(1.2);
+}
+
+.closing-buttons {
+  flex: 0 0 auto;
+  width: 105px;
+  margin: 0 -5px;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.closing-buttons button {
+  max-width: 100%;
+  padding: 12px 8px;
+  white-space: nowrap;
+}
