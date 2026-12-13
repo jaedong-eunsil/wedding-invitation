@@ -923,3 +923,20 @@ footer{
   object-fit: contain;
   transform: scale(1.2);
 }
+.closing-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+}
+
+.closing-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 -15px;
+  position: relative;
+  z-index: 2;
+}
