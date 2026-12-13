@@ -678,9 +678,8 @@
       details: "이재동·황은실의 전통혼례에 초대합니다."
     }).toString();
 
-    window.location.href = calendarUrl.toString();
-  });
-  }
+  window.location.href = calendarUrl.toString();
+});
 
-  loadGuestbook();
+loadGuestbook();
 })();
