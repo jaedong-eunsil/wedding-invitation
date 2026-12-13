@@ -874,3 +874,8 @@ footer{
   gap: 12px;
   margin: 28px auto 0;
 }
+.closing-icons .portrait-icon img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
