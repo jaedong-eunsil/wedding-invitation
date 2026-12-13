@@ -586,8 +586,6 @@
       updateMusicButton(false);
     });
   }
-  loadGuestbook();
-})();
 
   // =====================================
   // 좋아요 기능
@@ -673,7 +671,7 @@
         "UID:wedding-20270307@jaedong-eunsil.github.io",
         "DTSTAMP:20261213T000000Z",
         "DTSTART;TZID=Asia/Seoul:20270307T130000",
-        "DTEND;TZID=Asia/Seoul:20270307T150000",
+        
         "SUMMARY:이재동 · 황은실 전통혼례",
         "LOCATION:경주 황룡원\\, 경상북도 경주시 엑스포로 40",
         "DESCRIPTION:이재동과 황은실의 전통혼례에 초대합니다.",
@@ -684,7 +682,7 @@
         "END:VALARM",
         "END:VEVENT",
         "END:VCALENDAR"
-      ].join("\\r\\n");
+      ].join("\r\n");
 
       const blob = new Blob([ics], {
         type: "text/calendar;charset=utf-8"
@@ -699,6 +697,9 @@
       link.click();
       link.remove();
 
-      URL.revokeObjectURL(url);
+setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
   }
+  
+  loadGuestbook();
+})();
