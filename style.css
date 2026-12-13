@@ -820,13 +820,13 @@ footer{
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 58px;
+  gap: 8px;
   margin-bottom: 28px;
 }
 
 .closing-icons .portrait-icon {
-  width: 72px;
-  height: 72px;
+  width: 360px;
+  height: 360px;
   margin: 0;
 }
 
@@ -875,7 +875,7 @@ footer{
   margin: 28px auto 0;
 }
 .closing-icons .portrait-icon img {
-  width: 72px;
-  height: 72px;
+  width: 360px;
+  height: 360px;
   object-fit: contain;
 }
