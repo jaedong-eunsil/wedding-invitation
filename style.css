@@ -808,3 +808,21 @@ footer{
   vertical-align: middle;
   vertical-align: -2.5px;
 }
+/* 건강하세요 아래 이미지 영역 */
+.closing-portraits {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  margin: 35px auto 0;
+  padding: 0;
+}
+
+.closing-portraits img {
+  width: 48%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  display: block;
+}
