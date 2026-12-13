@@ -271,19 +271,30 @@
 
   <img src="assets/boy.png" alt="boy">
 
-  <div class="closing-actions">
 
-    <button id="like-button" type="button"
-      aria-label="좋아요" aria-pressed="false">
+<div class="closing-actions">
+
+  <button id="like-button" class="closing-action" type="button"
+    aria-label="좋아요" aria-pressed="false">
+    <span class="like-symbol-wrap">
       <span id="like-heart">♡</span>
       <span id="like-count">0</span>
-    </button>
+    </span>
+    <span class="closing-action-label">좋아요</span>
+  </button>
 
-    <button id="notification-button" type="button">
-      알림 설정
-    </button>
+  <button id="notification-button" class="closing-action" type="button">
+    <svg class="notification-icon" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" stroke-width="1.7"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+      <path d="M10 21h4"/>
+    </svg>
+    <span class="closing-action-label">알림 설정</span>
+  </button>
 
-  </div>
+</div>
+
 
   <img src="assets/girl.png" alt="girl">
 
