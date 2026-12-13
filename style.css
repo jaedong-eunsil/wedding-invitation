@@ -808,3 +808,69 @@ footer{
   vertical-align: middle;
   vertical-align: -2.5px;
 }
+
+/* 하단 좋아요 및 캘린더 저장 */
+.closing-actions {
+  width: var(--content-width);
+  margin: 35px auto 0;
+  text-align: center;
+}
+
+.closing-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 58px;
+  margin-bottom: 28px;
+}
+
+.closing-icons .portrait-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0;
+}
+
+.closing-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.closing-buttons button {
+  flex: 1;
+  min-height: 48px;
+  padding: 12px 8px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 13px var(--serif);
+  cursor: pointer;
+}
+
+#like-heart {
+  color: #9b6b64;
+  font-size: 17px;
+  margin-right: 4px;
+}
+
+#like-button[aria-pressed="true"] #like-heart {
+  color: #9b6b64;
+}
+
+#like-count {
+  margin-left: 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.closing-buttons button:active {
+  background: #f0ebdf;
+}
+.closing-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 28px auto 0;
+}
