@@ -837,8 +837,10 @@ footer{
 }
 
 .closing-buttons button {
-  flex: 1;
-  min-height: 48px;
+  width: 100px;
+  height: 50px;
+  box-sizing: border-box;
+  flex: none;
   padding: 12px 8px;
   border: 1px solid var(--line);
   border-radius: 0;
@@ -847,6 +849,7 @@ footer{
   font: 13px var(--serif);
   cursor: pointer;
 }
+
 
 #like-heart {
   color: #9b6b64;
