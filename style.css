@@ -919,8 +919,8 @@ footer{
 .closing-icons .portrait-icon {
   position: absolute;
   top: 50%;
-  width: clamp(60px, 12vw, 90px);
-  height: clamp(60px, 12vw, 90px);
+width: 140px;
+height: 140px;
   transform: translateY(-50%);
   overflow: visible;
 }
