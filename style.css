@@ -903,7 +903,7 @@ footer{
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 20px;
+  gap: 0px;
 }
 
 .closing-icons .portrait-icon {
@@ -917,8 +917,9 @@ footer{
 
 .closing-icons .portrait-icon img {
   display: block;
-  width: 100% !important;
-  height: 100% !important;
+  width: 120% !important;
+  height: 120% !important;
   max-width: none;
   object-fit: contain;
+  transform: scale(1.2);
 }
