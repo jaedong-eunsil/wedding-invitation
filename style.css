@@ -986,3 +986,14 @@ footer{
   padding: 12px 8px;
   white-space: nowrap;
 }
+.closing-icons {
+  width: 100%;
+  justify-content: center;
+  position: relative;
+  left: 0;
+}
+
+.closing-icons .portrait-icon {
+  position: relative;
+  left: -12px;
+}
