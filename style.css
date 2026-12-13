@@ -997,3 +997,43 @@ footer{
   position: relative;
   left: -12px;
 }
+/* PC에서도 모바일과 동일한 캐릭터 크기와 배치 */
+.closing-actions {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.closing-icons {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 420px;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.closing-icons .portrait-icon {
+  position: relative;
+  left: 0 !important;
+  width: 60px !important;
+  height: 60px !important;
+  min-width: 60px !important;
+  flex: 0 0 60px !important;
+  margin: 0 !important;
+  overflow: visible;
+}
+
+.closing-icons .portrait-icon img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
+  object-fit: contain;
+  transform: none !important;
+}
