@@ -678,8 +678,10 @@
           ctz: "Asia/Seoul"
         });
 
-        window.location.href =
-          "https://calendar.google.com/calendar/render?" + params.toString();
+    window.location.href =
+  "intent://calendar.google.com/calendar/render?" +
+  params.toString() +
+  "#Intent;scheme=https;package=com.google.android.calendar;end";
 
         return;
       }
