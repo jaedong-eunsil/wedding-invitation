@@ -1037,17 +1037,3 @@ footer{
   object-fit: contain;
   transform: none !important;
 }
-/* 좋아요 버튼 가로 폭 확장 */
-#like-button {
-  min-width: 150px;
-  white-space: nowrap;
-  box-sizing: border-box;
-}
-/* 좋아요와 알림 설정 버튼 가로 폭 통일 */
-#like-button,
-#calendar-save {
-  width: 150px;
-  min-width: 150px;
-  white-space: nowrap;
-  box-sizing: border-box;
-}
