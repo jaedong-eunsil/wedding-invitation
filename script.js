@@ -658,25 +658,28 @@
   // 결혼식 캘린더 등록
   // =====================================
 
-  const notificationButton = document.getElementById("notification-button");
+  document.addEventListener("click", (event) => {
+    const notificationButton = event.target.closest(
+      "#notification-button"
+    );
 
-  if (notificationButton) {
-    notificationButton.addEventListener("click", () => {
-      const calendarUrl = new URL(
-        "https://calendar.google.com/calendar/render"
-      );
+    if (!notificationButton) return;
 
-      calendarUrl.search = new URLSearchParams({
-        action: "TEMPLATE",
-        text: "이재동·황은실의 결혼식",
-        dates: "20270307T130000/20270307T130000",
-        ctz: "Asia/Seoul",
-        location: "경주 황룡원",
-        details: "이재동·황은실의 전통혼례에 초대합니다."
-      }).toString();
+    const calendarUrl = new URL(
+      "https://calendar.google.com/calendar/render"
+    );
 
-      window.location.href = calendarUrl.toString();
-    });
+    calendarUrl.search = new URLSearchParams({
+      action: "TEMPLATE",
+      text: "이재동·황은실의 결혼식",
+      dates: "20270307T130000/20270307T130000",
+      ctz: "Asia/Seoul",
+      location: "경주 황룡원",
+      details: "이재동·황은실의 전통혼례에 초대합니다."
+    }).toString();
+
+    window.location.href = calendarUrl.toString();
+  });
   }
 
   loadGuestbook();
