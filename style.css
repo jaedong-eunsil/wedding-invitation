@@ -858,7 +858,7 @@ footer{
 }
 
 #like-heart {
-  font-size: 48px;
+  font-size: 33px;
   line-height: 1;
   color: #b66d70;
 }
@@ -878,8 +878,8 @@ footer{
 }
 
 .notification-icon {
-  width: 48px;
-  height: 48px;
+  width: 43px;
+  height: 43px;
   color: #858477;
 }
 
@@ -892,4 +892,47 @@ footer{
 .closing-action:disabled {
   cursor: default;
   opacity: 1;
+}
+
+/* 캐릭터 사이에 좋아요·알림 설정 중앙 배치 */
+.closing-portraits {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+}
+
+/* 가운데 버튼 영역 */
+.closing-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+/* 양쪽 캐릭터 */
+.closing-portraits > img {
+  justify-self: center;
+  align-self: center;
+}
+.closing-action {
+  justify-content: flex-start;
+  gap: 7px;
+}
+
+.like-symbol-wrap,
+.notification-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.closing-action-label {
+  line-height: 1.2;
+}
+
+.notification-icon {
+  transform: translateY(2px);
 }
