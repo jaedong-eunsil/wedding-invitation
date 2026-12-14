@@ -689,7 +689,7 @@ footer{
 }
 /* 건강하세요 아래쪽 여백 조정 */
 .closing-words{
-  margin-bottom:40px;
+  margin-bottom:90px;
 }
 /* 방명록 축하 메시지 입력칸 배경색 */
 #guestbook-form textarea{
@@ -935,4 +935,8 @@ footer{
 
 .notification-icon {
   transform: translateY(2px);
+}
+
+.closing-portraits {
+  margin-bottom: 50px;
 }
