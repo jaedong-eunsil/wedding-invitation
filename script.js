@@ -654,32 +654,55 @@
     loadLikeStatus();
   }
 
+
   // =====================================
-  // 결혼식 캘린더 등록
+  // 결혼식 기본 캘린더 등록
   // =====================================
 
-  document.addEventListener("click", (event) => {
-    const notificationButton = event.target.closest(
-      "#notification-button"
-    );
+  const notificationButton = document.getElementById("notification-button");
 
-    if (!notificationButton) return;
+  if (notificationButton) {
+    notificationButton.addEventListener("click", () => {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Wedding Invitation//KO",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "BEGIN:VEVENT",
+        "UID:wedding-20270307@jaedong-eunsil.github.io",
+        "DTSTAMP:20261214T000000Z",
+        "DTSTART;TZID=Asia/Seoul:20270307T130000",
+        "SUMMARY:이재동·황은실의 결혼식",
+        "LOCATION:경주 황룡원",
+        "DESCRIPTION:이재동·황은실의 전통혼례에 초대합니다.",
+        "BEGIN:VALARM",
+        "TRIGGER:-P1D",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:내일은 이재동·황은실의 결혼식입니다.",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n") + "\r\n";
 
-    const calendarUrl = new URL(
-      "https://calendar.google.com/calendar/render"
-    );
+      const blob = new Blob([ics], {
+        type: "text/calendar;charset=utf-8"
+      });
 
-    calendarUrl.search = new URLSearchParams({
-      action: "TEMPLATE",
-      text: "이재동·황은실의 결혼식",
-      dates: "20270307T130000/20270307T130000",
-      ctz: "Asia/Seoul",
-      location: "경주 황룡원",
-      details: "이재동·황은실의 전통혼례에 초대합니다."
-    }).toString();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
 
-  window.location.href = calendarUrl.toString();
-});
+      link.href = url;
+      link.download = "이재동-황은실-결혼식.ics";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    });
+  }
+
 
 loadGuestbook();
 })();
