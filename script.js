@@ -593,9 +593,8 @@
 
   const likeButton = document.getElementById("like-button");
   const likeHeart = document.getElementById("like-heart");
-  const likeCount = document.getElementById("like-count");
 
-  if (likeButton && likeHeart && likeCount && db) {
+if (likeButton && likeHeart && db) {
 
     // 방문자별 고유 ID 생성 및 유지
     let deviceId = localStorage.getItem("wedding_device_id");
@@ -634,18 +633,16 @@
 
       likeButton.disabled = true;
 
-      const { data, error } = await db.rpc("add_wedding_like", {
-        p_device_id: deviceId
-      });
+const { data, error } = await db.rpc("has_wedding_like", {
+  p_device_id: deviceId
+});
 
-      if (error) {
-        console.error(error);
-        alert("좋아요 등록에 실패했습니다.");
-        likeButton.disabled = false;
-        return;
-      }
+if (error) {
+  console.error(error);
+  return;
+}
 
-      likeCount.textContent = data ?? 0;
+const alreadyLiked = data === true;
       likeHeart.textContent = "♥";
       likeButton.setAttribute("aria-pressed", "true");
     });
