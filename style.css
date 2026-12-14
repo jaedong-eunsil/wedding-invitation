@@ -884,7 +884,7 @@ footer{
 }
 
 .closing-action-label {
-  font-size: 13px;
+  font-size: 11px;
   color: #625f55;
   white-space: nowrap;
 }
@@ -906,10 +906,9 @@ footer{
 /* 가운데 버튼 영역 */
 .closing-actions {
   display: flex;
-  flex-direction: row;
-  align-items: center;
   justify-content: center;
-  gap: 30px;
+  align-items: center;
+  gap: 10px;
 }
 
 /* 양쪽 캐릭터 */
@@ -918,8 +917,12 @@ footer{
   align-self: center;
 }
 .closing-action {
-  justify-content: flex-start;
-  gap: 7px;
+  width: 70px;
+  height: 70px;
+  box-sizing: border-box;
+  border: 1px solid #d8d0c3;
+  border-radius: 30px;
+  padding: 8px 14px;
 }
 
 .like-symbol-wrap,
