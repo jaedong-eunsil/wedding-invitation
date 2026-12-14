@@ -656,16 +656,37 @@ const alreadyLiked = data === true;
   // 결혼식 기본 캘린더 등록
   // =====================================
 
-  const notificationButton = document.getElementById("notification-button");
+ 
+const notificationButton = document.getElementById("notification-button");
 
-  if (notificationButton) {
-    notificationButton.addEventListener("click", () => {
+if (notificationButton) {
+  notificationButton.addEventListener("click", () => {
+
+    const isAndroid = /Android/i.test(navigator.userAgent);
+
+    if (isAndroid) {
+      const startTime = new Date(2027, 2, 7, 13, 0).getTime();
+
+      const intentUrl =
+        "intent://com.android.calendar/events#Intent;" +
+        "scheme=content;" +
+        "action=android.intent.action.INSERT;" +
+        "type=vnd.android.cursor.dir/event;" +
+        "package=com.samsung.android.calendar;" +
+        "S.title=" + encodeURIComponent("이재동·황은실 전통혼례") + ";" +
+        "S.eventLocation=" + encodeURIComponent("경주 황룡원") + ";" +
+        "S.description=" + encodeURIComponent("이재동·황은실의 전통혼례에 초대합니다.") + ";" +
+        "l.beginTime=" + startTime + ";" +
+        "end";
+
+      window.location.href = intentUrl;
+
+    } else {
       const ics = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
         "PRODID:-//Wedding Invitation//KO",
         "CALSCALE:GREGORIAN",
-        "METHOD:PUBLISH",
         "BEGIN:VEVENT",
         "UID:wedding-20270307@jaedong-eunsil.github.io",
         "DTSTAMP:20261214T000000Z",
@@ -697,8 +718,9 @@ const alreadyLiked = data === true;
       link.remove();
 
       setTimeout(() => URL.revokeObjectURL(url), 10000);
-    });
-  }
+    }
+  });
+}
 
 
 loadGuestbook();
