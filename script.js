@@ -282,6 +282,14 @@
       const message = document.createElement("p");
       message.textContent = entry.message;
       message.title = entry.message;
+      article.style.cursor = "pointer";
+
+article.addEventListener("click", () => {
+  const isExpanded = article.classList.toggle("expanded");
+  message.style.whiteSpace = isExpanded ? "normal" : "nowrap";
+  message.style.overflow = isExpanded ? "visible" : "hidden";
+  message.style.textOverflow = isExpanded ? "clip" : "ellipsis";
+});
 
       const date = document.createElement("time");
       date.dateTime = entry.created_at;
