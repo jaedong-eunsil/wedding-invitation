@@ -948,3 +948,12 @@ footer{
   padding-top:30px;
   padding-bottom:130px;
 }
+
+/* 모바일에서 한 글자만 다음 줄에 남는 현상 방지 */
+.closing-words {
+  width: var(--content-width);
+  word-break: keep-all;
+  overflow-wrap: normal;
+  margin-left: auto;
+  margin-right: auto;
+}
