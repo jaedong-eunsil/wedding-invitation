@@ -284,11 +284,18 @@
       message.title = entry.message;
       article.style.cursor = "pointer";
 
+message.title = entry.message;
+article.style.cursor = "pointer";
+
 article.addEventListener("click", () => {
   const isExpanded = article.classList.toggle("expanded");
-  message.style.whiteSpace = isExpanded ? "normal" : "nowrap";
-  message.style.overflow = isExpanded ? "visible" : "hidden";
-  message.style.textOverflow = isExpanded ? "clip" : "ellipsis";
+
+  [name, message].forEach((element) => {
+    element.style.whiteSpace = isExpanded ? "normal" : "nowrap";
+    element.style.overflow = isExpanded ? "visible" : "hidden";
+    element.style.textOverflow = isExpanded ? "clip" : "ellipsis";
+    element.style.overflowWrap = "anywhere";
+  });
 });
 
       const date = document.createElement("time");
